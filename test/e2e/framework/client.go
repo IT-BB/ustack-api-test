@@ -103,7 +103,7 @@ func (c *Client) Do(ctx context.Context, action string, payload map[string]inter
 	// HTTP Error
 	if resp.StatusCode >= 400 {
 		ginkgo.GinkgoWriter.Printf("[API HTTP FAIL] Action=%s Status=%d Duration=%v\nPAYLOAD: %s\nBODY: %s\n",
-			action, resp.StatusCode, duration, string(reqBody), string(respBody))
+			action, resp.StatusCode, duration, redactPayload(reqBody), string(respBody))
 		return fmt.Errorf("http error: %d %s", resp.StatusCode, string(respBody))
 	}
 
@@ -162,6 +162,24 @@ func flattenPayload(input map[string]interface{}) map[string]interface{} {
 		}
 	}
 	return out
+}
+
+// redactPayload removes sensitive fields from a JSON payload before logging.
+func redactPayload(raw []byte) string {
+	var m map[string]interface{}
+	if err := json.Unmarshal(raw, &m); err != nil {
+		return "[redaction failed]"
+	}
+	for _, key := range []string{"PublicKey", "Signature", "PrivateKey"} {
+		if _, ok := m[key]; ok {
+			m[key] = "[REDACTED]"
+		}
+	}
+	redacted, err := json.Marshal(m)
+	if err != nil {
+		return "[redaction failed]"
+	}
+	return string(redacted)
 }
 
 // GenericResponse 用于无需解析详细字段的请求

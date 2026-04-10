@@ -37,6 +37,9 @@ func Sign(params map[string]interface{}, privateKey string) string {
 	raw := builder.String()
 	
 	// 5. SHA1 哈希
+	// NOTE: SHA-1 is cryptographically weak but mandated by the upstream API
+	// specification (see docs/api/openapi.md). Do not change without server-side
+	// coordination.
 	hash := sha1.Sum([]byte(raw))
 
 	// 6. Hex 编码
