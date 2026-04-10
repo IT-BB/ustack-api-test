@@ -40,9 +40,9 @@ ustack-api-test/
 确保已安装 Go 1.25+。设置必要的环境变量（用于连接被测环境）：
 
 ```bash
-export USTACK_API_BASE_URL="http://192.168.170.180/api"
-export USTACK_API_PUBLIC_KEY="gj-hCNWsxZ1v1Hvwk-MoNUmVts74m0ZsXMZujggSV5DTc7cq-kvW7-Jg"
-export USTACK_API_PRIVATE_KEY="8WgjtUKBTNf4NVJX0a1SALfUH2luhojziN_LgmCR7VFasBCbP0Ugpg2tZxw75zA6"
+export USTACK_API_BASE_URL="https://<YOUR_API_HOST>/api"
+export USTACK_API_PUBLIC_KEY="<YOUR_PUBLIC_KEY>"
+export USTACK_API_PRIVATE_KEY="<YOUR_PRIVATE_KEY>"
 export USTACK_API_REGION="region-zhu"
 ```
 

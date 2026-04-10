@@ -1,9 +1,10 @@
 package framework
 
 import (
+	crypto_rand "crypto/rand"
 	"encoding/base64"
 	"fmt"
-	"math/rand"
+	"math/big"
 	"time"
 )
 
@@ -16,7 +17,13 @@ func randString(n int) string {
 	const letterBytes = "abcdefghijklmnopqrstuvwxyz0123456789"
 	b := make([]byte, n)
 	for i := range b {
-		b[i] = letterBytes[rand.Intn(len(letterBytes))]
+		idx, err := crypto_rand.Int(crypto_rand.Reader, big.NewInt(int64(len(letterBytes))))
+		if err != nil {
+			// Fallback: use loop index on failure (should never happen)
+			b[i] = letterBytes[i%len(letterBytes)]
+			continue
+		}
+		b[i] = letterBytes[idx.Int64()]
 	}
 	return string(b)
 }
